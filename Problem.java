@@ -3950,6 +3950,138 @@ Explanation 2:
         return -1;
 
     }
+
+    /*------------------------------String Problems--------------------------------- */
+
+    /*
+        Problem Description
+ 
+        Given a string, determine if it is a palindrome. While checking for a palindrome, you have to ignore spaces, case, and all special characters; i.e. consider only alphanumeric characters.
+
+        Check the sample test case for reference.
+        Return 0 / 1 ( 0 for false, 1 for true ) for this problem
+
+        Problem Constraints
+        1 <= |A| <= 106
+
+        Input Format
+        The first argument is a string A.
+
+        Output Format
+        Return 0 / 1 ( 0 for false, 1 for true ) for this problem
+
+        Example Input
+        Input 1:
+        "A man, a plan, a canal: Panama"
+        Input 2:
+        "race a car"
+
+        Example Output
+        Output 1:
+        1
+        Output 2:
+        0
+
+        Example Explanation
+        Explanation 1:
+        The input string after ignoring spaces, and all special characters is "AmanaplanacanalPanama" 
+        which is a palindrome after ignoring the case.
+        Explanation 2:
+        The input string after ignoring spaces, and all special characters is "raceacar" which is not a palindrome
+    */
+
+    private boolean isAlphaNumeric(char ch) {
+        if (ch >= 'a' && ch <= 'z') {
+            return true;
+        }
+        if (ch >= 'A' && ch <= 'Z') {
+            return true;
+        }
+        if (ch >= '0' && ch <= '9') {
+            return true;
+        }
+
+        return false;
+    }
+    
+    public int IsPalindrome(String A) {
+        int i = 0, j = A.length()-1;
+        int diff = Math.abs('a'-'A');
+
+        while (i <= j) {
+            if (!isAlphaNumeric(A.charAt(i))) {
+                i++;
+                continue;
+            }
+            if (!isAlphaNumeric(A.charAt(j))) {
+                j--;
+                continue;
+            }
+
+            if (Math.abs(A.charAt(i) - A.charAt(j)) != diff && (A.charAt(i) != A.charAt(j))) {
+                return 0;
+            }
+            i++;
+            j--;
+        }
+        return 1;
+    }
+
+
+
+    /*
+        Problem Description
+ 
+        Given a string A consisting of lowercase characters.
+
+        You have to find the number of substrings in A which starts with vowel and end with consonants or vice-versa.
+
+        Return the count of substring modulo 109 + 7.
+
+        Problem Constraints
+
+        1 <= |A| <= 105
+
+        A consists only of lower-case characters.
+
+        Input Format
+
+        First argument is an string A.
+
+        Output Format
+
+        Return a integer denoting the the number of substrings in A which starts with vowel and end with consonants or vice-versa with modulo 109 + 7.
+
+        Example Input
+
+        Input 1:
+
+        A = "aba"
+
+        Input 2:
+
+        A = "a"
+
+        Example Output
+
+        Output 1:
+
+        2
+
+        Output 2:
+
+        0
+        Example Explanation
+
+        Explanation 1:
+
+        Substrings of S are : [a, ab, aba, b, ba, a]Out of these only 'ab' and 'ba' satisfy the condition for special Substring. So the answer is 2.
+
+        Explanation 2:
+
+        No possible substring that start with vowel and end with consonant or vice-versa.
+
+    */
     
 }
 
@@ -3960,14 +4092,7 @@ public class Problem {
         Scanner sc = new Scanner(System.in);
         PrimeNumbers ps = new PrimeNumbers();
         
-        ArrayList<Integer> list = new ArrayList<>();
-        list.add(1);
-        list.add(2);
-        list.add(3);
-        list.add(2);
-        list.add(1);
-
-        System.out.println(ps.singleAppear(list));
+        System.out.println(ps.IsPalindrome("palindrome"));
         
         sc.close();
 
