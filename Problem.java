@@ -4082,6 +4082,22 @@ Explanation 2:
         No possible substring that start with vowel and end with consonant or vice-versa.
 
     */
+
+    public int validCount(String str) {
+        int n = str.length();
+        long vowels = 0;
+        long consts = 0;
+
+        for (int i = 0; i < n; i++) {
+            char ch = str.charAt(i);
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                vowels++;
+            } else {
+                consts++;
+            }
+        }
+        return (int) (vowels * consts);
+    }
     
 }
 
@@ -4091,8 +4107,9 @@ public class Problem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         PrimeNumbers ps = new PrimeNumbers();
+        String str = "aba";
         
-        System.out.println(ps.IsPalindrome("palindrome"));
+        System.out.println(ps.validCount(str));
         
         sc.close();
 
