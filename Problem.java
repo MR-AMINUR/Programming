@@ -4098,6 +4098,100 @@ Explanation 2:
         }
         return (int) (vowels * consts);
     }
+
+    /*
+        Problem Description
+ 
+        Given a string A and integer B, remove all consecutive same characters that have length exactly B.
+
+        NOTE : All the consecutive same characters that have length exactly B will be removed simultaneously.
+
+        Problem Constraints
+
+        1 <= |A| <= 100000
+
+        1 <= B <= |A|
+
+        Input Format
+
+        First Argument is string A.
+
+        Second argument is integer B.
+
+        Output Format
+
+        Return a string after doing the removals.
+
+        Example Input
+
+        Input 1:
+
+        A = "aabcd"
+        B = 2
+
+        Input 2:
+
+        A = "aabbccd"
+        B = 2
+
+        Example Output
+
+        Output 1:
+
+        "bcd"
+
+        Output 2:
+
+        "d"
+
+        Example Explanation
+
+        Explanation 1:
+
+        "aa" had length 2.
+
+        Explanation 2:
+
+        "aa", "bb" and "cc" had length of 2.
+
+    */
+    public boolean isConsecutive(String input) {
+        if (input == null || input.length() < 2) {
+            return false;
+        }
+
+        for (int i = 1; i < input.length(); i++) {
+            if (input.charAt(i) != input.charAt(i-1)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public String deleteTargetSubString(String str, int target) {
+
+        if (str == null || str.isEmpty()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < str.length()) {
+            int start = i;
+
+            while (i < str.length() && str.charAt(start) == str.charAt(i)) {
+                i++;
+            }
+
+            int runLength = i-start;
+            if (runLength != target) {
+                sb.append(str, start, i);
+            }
+        }
+        
+        return  sb.toString();
+    }
+    
     
 }
 
@@ -4107,9 +4201,8 @@ public class Problem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         PrimeNumbers ps = new PrimeNumbers();
-        String str = "aba";
-        
-        System.out.println(ps.validCount(str));
+        String str = "abba";
+        System.out.println(ps.deleteTargetSubString(str, 2));
         
         sc.close();
 
