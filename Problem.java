@@ -4191,8 +4191,128 @@ Explanation 2:
         
         return  sb.toString();
     }
+
+    /*
+        Problem Description
+ 
+        You are given an array A of strings and we have to serialize it and return the serialized string.
+
+        Serialization: Scan each element in a string, calculate its length and append it with a string and a element separator or deliminator (the deliminator is ~). We append the length of the string so that we know the length of each element.
+
+        For example, for a string 'interviewbit', its serialized version would be 'interviewbit12~'.
+
+        Problem Constraints
+        1 <= |A| <= 1000
+        1 <= |Ai| <= 1000
+        Ai only contains lowercase english alphabets.
+
+        Input Format
+        The first argument A is the string array A.
+
+        Output Format
+        Return a single integer denoting the serialized string.
+
+        Example Input
+        Input 1:
+
+        A = ['scaler', 'academy']
+
+        Input 2:
+
+        A = ['interviewbit']
+
+        Example Output
+        Output 1:
+
+        scaler6~academy7~
+
+        Output 2:
+
+        interviewbit12~
+
+        Example Explanation
+        Explanation 1:
+
+        Length of 'scaler' is 6 and academy is 7. So, the resulting string is scaler6~academy7~.
+
+        Explanation 2:
+
+        Explained in the description above.
+
+    */
+
+    public String serialString(ArrayList<String> str) {
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < str.size(); i++) {
+            sb.append(serialStrings(str.get(i)));
+        }
+
+        return sb.toString();
+    }
+
+    public String serialStrings(String str) {
+        
+        return str + str.length() + "~";
+    }
     
-    
+    /*
+        Problem Description
+
+        You are given a string A which is a serialized string. You have to restore the original array of strings.
+
+        The string in the output array should only have lowercase english alphabets.
+
+        Serialization: Scan each element in a string, calculate its length and append it with a string and a element separator or deliminator (the deliminator is ~). We append the length of the string so that we know the length of each element.
+
+        For example, for a string 'interviewbit', its serialized version would be 'interviewbit12~'.
+
+
+        Problem Constraints
+        1 <= |A| <= 106
+
+
+        Input Format
+        The first argument is the string A.
+
+
+        Output Format
+        Return an array of strings which are deserialized.
+
+
+        Example Input
+        Input 1:
+
+        A = 'scaler6~academy7~'
+
+        Input 2:
+
+        A = 'interviewbit12~'
+
+
+
+        Example Output
+        Output 1:
+
+        ['scaler', 'academy']
+
+        Output 2:
+
+        ['interviewbit']
+
+
+
+        Example Explanation
+        Explanation 1:
+
+        Length of 'scaler' is 6 and academy is 7. So, the resulting string is scaler6~academy7~.
+        We hve to reverse the process.
+
+        Explanation 2:
+
+        Explained in the description above.
+
+    */
 }
 
 
@@ -4201,8 +4321,15 @@ public class Problem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         PrimeNumbers ps = new PrimeNumbers();
-        String str = "abba";
-        System.out.println(ps.deleteTargetSubString(str, 2));
+        
+        ArrayList<String> str = new ArrayList<>();
+        str.add("interviewbit");
+        str.add("scaler");
+        str.add("academy");
+
+        //String str = "interviewbit";
+
+        System.out.println(ps.serialString(str));
         
         sc.close();
 
