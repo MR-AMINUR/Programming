@@ -4349,7 +4349,74 @@ Explanation 2:
         return result;
     }
 
-    
+    /*
+        Problem Description
+ 
+        Given a string A with lowercase english alphabets and you have to return a string in which, with each character its frequency is written in adjacent.
+
+        Problem Constraints
+        1 <= |A| <= 105
+
+        Input Format
+        First argument is the string A with lowercase english alphabets.
+
+        Output Format
+        Return a string in which each character frequency is written in adjacent.
+
+        Example Input
+        Input 1:
+
+        abbhuabcfghh
+
+        Input 2:
+
+        a
+
+        Example Output
+        Ouput 1:
+
+        a2b3h3u1c1f1g1
+
+        Ouput 2:
+
+        a1
+
+        Example Explanation
+        Explanation 1:
+
+        ‘a’ occurs in the string a total of 2 times so we write a2 then ‘b’ occurs a total of 3 times so next we write b3 and so on
+
+        Explanation 2:
+
+        ‘a’ occurs in the string a total of 1 time only.
+
+    */
+
+
+    public String adjacentFrequencyCount(String str) {
+        Map<Character, Integer> hm = new HashMap<>();
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+
+            hm.put(ch, hm.getOrDefault(ch, 0) + 1);
+        }
+
+        StringBuilder sb = new StringBuilder();
+        
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if (hm.containsKey(ch)) {
+                sb.append(ch);
+                
+                int value = hm.get(ch);
+                sb.append(Integer.toString(value));
+                hm.remove(ch);
+            }
+        }
+
+        return sb.toString();
+    }
     
 }
 
@@ -4360,8 +4427,8 @@ public class Problem {
         Scanner sc = new Scanner(System.in);
         PrimeNumbers ps = new PrimeNumbers();
         
-        String str = "scalar6~academy7~";
-        System.out.println(ps.deserialString(str));
+        String str = "abbhuabcfghh";
+        System.out.println(ps.adjacentFrequencyCount(str));
         
         sc.close();
 
