@@ -4255,6 +4255,10 @@ Explanation 2:
         
         return str + str.length() + "~";
     }
+
+    
+
+    
     
     /*
         Problem Description
@@ -4313,6 +4317,40 @@ Explanation 2:
         Explained in the description above.
 
     */
+
+    public List<String> deserialString(String str) {
+
+        List<String> result = new ArrayList<>();
+        
+        if (str == null || str.isEmpty()) {
+            return result;
+        }
+        
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+
+        while(i < str.length()) {
+            if (str.charAt(i) >= 'a' && str.charAt(i) <= 'z') {
+                sb.append(str.charAt(i));
+            } else {
+                if (sb.length() > 0) {
+                    result.add(sb.toString());
+                    sb.setLength(0);
+                }
+            }
+            
+            i++;
+        }
+
+        if (sb.length() > 0) {
+            result.add(sb.toString());
+        }
+        
+        return result;
+    }
+
+    
+    
 }
 
 
@@ -4322,14 +4360,8 @@ public class Problem {
         Scanner sc = new Scanner(System.in);
         PrimeNumbers ps = new PrimeNumbers();
         
-        ArrayList<String> str = new ArrayList<>();
-        str.add("interviewbit");
-        str.add("scaler");
-        str.add("academy");
-
-        //String str = "interviewbit";
-
-        System.out.println(ps.serialString(str));
+        String str = "scalar6~academy7~";
+        System.out.println(ps.deserialString(str));
         
         sc.close();
 
