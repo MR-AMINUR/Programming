@@ -4587,6 +4587,83 @@ Explanation 2:
         
         return hm.size() == 0 ? 1 : 0;
     }
+
+    /*
+        Problem Description
+        Given the array of strings A, you need to find the longest string S which is the prefix of ALL the strings in the array.
+
+        Longest common prefix for a pair of strings S1 and S2 is the longest string S which is the prefix of both S1 and S2.
+
+        For Example: longest common prefix of "abcdefgh" and "abcefgh" is "abc".
+
+
+
+        Problem Constraints
+        0 <= sum of length of all strings <= 1000000
+
+
+
+        Input Format
+        The only argument given is an array of strings A.
+
+
+
+        Output Format
+        Return the longest common prefix of all strings in A.
+
+
+
+        Example Input
+        Input 1:
+
+        A = ["abcdefgh", "aefghijk", "abcefgh"]
+        Input 2:
+
+        A = ["abab", "ab", "abcd"];
+
+
+        Example Output
+        Output 1:
+
+        "a"
+        Output 2:
+
+        "ab"
+
+
+        Example Explanation
+        Explanation 1:
+
+        Longest common prefix of all the strings is "a".
+        Explanation 2:
+
+        Longest common prefix of all the strings is "ab".
+    */
+
+    public String longestCommonSubString(ArrayList<String> list) {
+
+        if (list == null || list.size() == 0) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        String first = list.get(0);
+
+        for (int i = 0; i < list.size(); i++) {
+            char target = first.charAt(i);
+
+            for (int j = 1; j < list.size(); j++) {
+
+                if (i >= list.get(j).length() || list.get(j).charAt(i) != target) {
+                    return sb.toString();
+                }
+            }
+
+            sb.append(target);
+        }
+
+        return sb.toString();
+    }
     
 }
 
@@ -4596,8 +4673,11 @@ public class Problem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         PrimeNumbers ps = new PrimeNumbers();
-        
-        System.out.println(ps.permuationOfStrings("scaler", "interviewbit"));
+        ArrayList<String> list = new ArrayList<>();
+        list.add("abcdefgh");
+        list.add("abcefgh");
+        list.add("aefghijk");
+        System.out.println(ps.longestCommonSubString(list));
         
         sc.close();
 
