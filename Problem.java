@@ -4663,7 +4663,105 @@ Explanation 2:
         }
 
         return sb.toString();
+
+        // Runtime exception -> need to improve
+        
     }
+
+    /*
+        Problem Description
+
+        The count-and-say sequence is the sequence of integers beginning as follows: 
+        1, 11, 21, 1211, 111221, ...
+        1 is read off as one 1 or 11. 11 is read off as two 1s or 21.
+        21 is read off as one 2, then one 1 or 1211.
+
+        Given an integer n, generate the nth sequence.
+
+        Note: The sequence of integers will be represented as a string.
+
+        Example:
+
+        if n = 2, the sequence is 11.
+    */
+
+    public String CountAndSay(int n) {
+
+        if ( n <= 0) {
+            return "";
+        }
+
+        String result = "1";
+
+        
+        for (int i = 1; i < n; i++) {
+            StringBuilder sb = new StringBuilder();
+
+            for (int j = 0; j < result.length(); j++) {
+                int count = 1;
+                while (j+1 < result.length() && result.charAt(j+1) == result.charAt(j)) {
+                    count++;
+                    j++;
+                }
+
+                sb.append(count).append(result.charAt(j));
+            }
+
+            result = sb.toString();
+        }
+
+        return result;
+    }
+    
+
+    /*
+        Problem Description
+ 
+ 
+
+        Our company wants to create a data entry verification system. Given an amount in words and an amount indicated by data entry person in numbers, you have to detect whether the amounts are the same or not.
+
+        Note:
+        There are a lot of corner cases to be considered. The interviewer expects you to take care of them.
+        Every word needs to be separated using "-" rather than a space character https://en.wikipedia.org/wiki/Indian_numbering_system
+        "Use Expected Output option" to clear further doubts.
+
+
+        Problem Constraints
+        1 <= |A| <= 9
+        1 <= |B| <= 100
+
+
+        Input Format
+        String num: Amount written in digits as a string. This string will be an integer number without having any commas in between the digits.
+        String words: Amount written in words according to Indian Numbering System.
+
+
+        Output Format
+        An integer
+        1: Values match
+        0: Otherwise
+
+
+        Example Input
+        String num = "1234"
+        String words = "one-thousand-two-hundred-and-thirty-four"
+
+
+        Example Output
+        1
+    */
+
+    // public int DigitToSentence(String num, String words) {
+    //     if (num.isEmpty() || words.isEmpty()) {
+    //         return 0;
+    //     }
+
+    //     StringBuilder sb = new StringBuilder();
+
+    //     int i = 0; 
+    //     while 
+    // }
     
 }
 
@@ -4677,7 +4775,7 @@ public class Problem {
         list.add("abcdefgh");
         list.add("abcefgh");
         list.add("aefghijk");
-        System.out.println(ps.longestCommonSubString(list));
+        System.out.println(ps.CountAndSay(5));
         
         sc.close();
 
